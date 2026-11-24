@@ -1,33 +1,46 @@
 import { firebaseAuth } from '../config/firebaseAdmin.js';
 
-export async function verifyFirebaseToken(req, res, next) {
+// Verify Firebase identity and email verification.
+export async function verifyFirebaseIdentity(req, res, next) {
   try {
-    const header = req.headers.authorization || '';
+    const authorization = req.headers.authorization || '';
 
-    if (!header.startsWith('Bearer ')) {
-      return res.status(401).json({ error: 'Authentication required' });
+    if (!authorization.startsWith('Bearer ')) {
+      return res.status(401).json({
+        error: 'Authentication required'
+      });
     }
 
-    const token = header.substring(7);
+    const token = authorization.slice(7);
+
     const decoded = await firebaseAuth.verifyIdToken(token, true);
 
     if (!decoded.email_verified) {
-      return res.status(403).json({ error: 'Email verification required' });
-    }
-
-    if (decoded.firebase?.sign_in_second_factor !== 'totp') {
       return res.status(403).json({
-        error: 'Two-factor authentication required',
-        code: 'MFA_REQUIRED'
+        error: 'Please verify your email address first.',
+        code: 'EMAIL_NOT_VERIFIED'
       });
     }
 
     req.firebaseUser = decoded;
-    req.firebaseUid = decoded.uid;
-
     next();
   } catch (error) {
-    console.error('Firebase authentication error:', error.message);
-    return res.status(401).json({ error: 'Invalid or expired authentication token' });
+    console.error('Firebase identity verification failed:', error.message);
+
+    return res.status(401).json({
+      error: 'Invalid or expired authentication token.'
+    });
   }
+}
+
+// Require an actual completed TOTP sign-in, not merely an enrolled factor.
+export function requireTotpSignIn(req, res, next) {
+  if (req.firebaseUser?.firebase?.sign_in_second_factor !== 'totp') {
+    return res.status(403).json({
+      error: 'Complete authenticator verification to continue.',
+      code: 'MFA_REQUIRED'
+    });
+  }
+
+  next();
 }

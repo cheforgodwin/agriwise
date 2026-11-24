@@ -3,9 +3,22 @@ import { CAMEROON_REGIONS } from '../config/regions.js';
 
 const farmerSchema = new mongoose.Schema(
   {
+    firebaseUid: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true
+    },
+    email: {
+      type: String,
+      lowercase: true,
+      trim: true,
+      sparse: true,
+      unique: true
+    },
     fullName: { type: String, required: true, trim: true },
     phone: { type: String, required: true, unique: true, trim: true },
-    pinHash: { type: String, required: true },
+    pinHash: { type: String },
     isPhoneVerified: { type: Boolean, default: false },
     role: {
       type: String,

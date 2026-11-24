@@ -1,16 +1,21 @@
-import admin from 'firebase-admin';
+import { getApps, initializeApp, cert } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-if (!admin.apps.length) {
-  const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+const serviceAccountPath = fileURLToPath(
+  new URL('../serviceAccountKey.json', import.meta.url)
+);
 
-  if (!serviceAccount) {
-    throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is not configured');
-  }
+const serviceAccount = JSON.parse(
+  readFileSync(serviceAccountPath, 'utf8')
+);
 
-  admin.initializeApp({
-    credential: admin.credential.cert(JSON.parse(serviceAccount))
-  });
-}
+const app = getApps().length
+  ? getApps()[0]
+  : initializeApp({
+      credential: cert(serviceAccount)
+    });
 
-export const firebaseAdmin = admin;
-export const firebaseAuth = admin.auth();
+export const firebaseAdmin = app;
+export const firebaseAuth = getAuth(app);

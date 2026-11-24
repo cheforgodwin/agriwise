@@ -132,6 +132,10 @@ router.post('/login', async (req, res) => {
       });
     }
 
+    if (!farmer.pinHash) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+
     const match = await bcrypt.compare(pin, farmer.pinHash);
     if (!match) {
       farmer.failedLoginAttempts += 1;

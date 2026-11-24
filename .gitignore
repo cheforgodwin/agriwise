@@ -5,3 +5,4 @@ dist/
 __pycache__/
 *.py[cod]
 .env.local
+backend/serviceAccountKey.json
