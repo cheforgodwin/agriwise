@@ -1,0 +1,155 @@
+.plant-diseases {
+  min-height: 60vh;
+  padding-block: clamp(var(--space-6), 8vw, var(--space-10));
+}
+
+.plant-diseases__notice {
+  margin-bottom: var(--space-7);
+  border-left: 4px solid var(--color-warning);
+  background: var(--color-warning-subtle);
+  box-shadow: none;
+}
+
+.plant-diseases__notice-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.plant-diseases__notice h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.plant-diseases__notice p {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text);
+  line-height: 1.65;
+}
+
+.plant-diseases__section-heading {
+  margin-bottom: var(--space-4);
+}
+
+.plant-diseases__section-heading h2,
+.plant-diseases__response h2,
+.plant-diseases__sources h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+}
+
+.plant-diseases__section-heading p,
+.plant-diseases__sources p {
+  max-width: 82ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.plant-diseases__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: var(--space-4);
+}
+
+.plant-diseases__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.plant-diseases__crop {
+  margin: 0 0 var(--space-2);
+  color: var(--color-brand);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plant-diseases__card h3 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.plant-diseases__card dl {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.plant-diseases__card dl > div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.plant-diseases__card dt {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.plant-diseases__card dd {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+}
+
+.plant-diseases__response {
+  margin-top: var(--space-7);
+  padding: var(--space-5);
+  border-left: 4px solid var(--color-brand);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+.plant-diseases__response ul,
+.plant-diseases__sources ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding-left: 1.25rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.plant-diseases__sources {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.plant-diseases__sources ul {
+  margin-top: 0;
+}
+
+.plant-diseases__sources a {
+  color: var(--color-brand);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.plant-diseases__sources a:hover {
+  color: var(--color-brand-hover);
+}
+
+@media (max-width: 650px) {
+  .plant-diseases__sources {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
