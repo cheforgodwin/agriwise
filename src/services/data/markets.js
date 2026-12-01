@@ -1,0 +1,96 @@
+/**
+ * Curated market locations mapped in OpenStreetMap.
+ * The fields align with the planned Market model; OSM metadata supplies map links.
+ * @type {Array<{
+ *   name: string,
+ *   town: string,
+ *   region: string,
+ *   area: string,
+ *   coordinates: {lat: number, lon: number},
+ *   osmType: 'node' | 'way',
+ *   osmId: number
+ * }>}
+ */
+export const featuredMarkets = [
+  {
+    name: 'Central Market',
+    town: 'Yaoundé',
+    region: 'centre',
+    area: 'Centre Commercial · Avenue du Pdt El Hadj Ahmadou Ahidjo',
+    coordinates: { lat: 3.8667026, lon: 11.5170169 },
+    osmType: 'node',
+    osmId: 14004711916,
+  },
+  {
+    name: 'Marché Mboppi',
+    town: 'Douala',
+    region: 'littoral',
+    area: "Bassa · Boulevard de l'Unité",
+    coordinates: { lat: 4.0467991, lon: 9.7150433 },
+    osmType: 'way',
+    osmId: 454516520,
+  },
+  {
+    name: 'Further Market',
+    town: 'Bafoussam',
+    region: 'west',
+    area: 'Baleng · Rue du Foyer Bandjoun',
+    coordinates: { lat: 5.4808163, lon: 10.4189033 },
+    osmType: 'way',
+    osmId: 384511160,
+  },
+  {
+    name: 'Bamenda City Main Market',
+    town: 'Bamenda',
+    region: 'northwest',
+    area: 'Ntamulung · Commercial Avenue',
+    coordinates: { lat: 5.953744, lon: 10.1509258 },
+    osmType: 'way',
+    osmId: 163214645,
+  },
+  {
+    name: 'Marché Central',
+    town: 'Maroua',
+    region: 'farNorth',
+    area: 'Route de Maga',
+    coordinates: { lat: 10.6042147, lon: 14.330872 },
+    osmType: 'way',
+    osmId: 203192242,
+  },
+  {
+    name: 'Ancien Grand-marché',
+    town: 'Garoua',
+    region: 'north',
+    area: 'Garoua I',
+    coordinates: { lat: 9.3054321, lon: 13.3968519 },
+    osmType: 'way',
+    osmId: 221201245,
+  },
+  {
+    name: 'Marché Ndoumbi',
+    town: 'Bertoua',
+    region: 'east',
+    area: 'Route Yaoundé-Bertoua',
+    coordinates: { lat: 4.5743503, lon: 13.6871059 },
+    osmType: 'way',
+    osmId: 314117825,
+  },
+  {
+    name: 'Buea Town Market',
+    town: 'Buea',
+    region: 'southwest',
+    area: 'Small-Soppo · Ewonda',
+    coordinates: { lat: 4.1633434, lon: 9.2384009 },
+    osmType: 'way',
+    osmId: 340391068,
+  },
+  {
+    name: 'Marché Oyenga',
+    town: 'Ebolowa',
+    region: 'south',
+    area: 'Jungle · D 39',
+    coordinates: { lat: 2.924805, lon: 11.151229 },
+    osmType: 'way',
+    osmId: 447814370,
+  },
+]

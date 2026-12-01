@@ -1,0 +1,192 @@
+.agro-shops {
+  min-height: 60vh;
+  padding-block: clamp(var(--space-6), 8vw, var(--space-10));
+}
+
+.agro-shops__notice {
+  max-width: 82ch;
+  margin: calc(-1 * var(--space-3)) 0 var(--space-6);
+  padding: var(--space-4);
+  border-left: 4px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-warning-subtle);
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+}
+
+.agro-shops__recommendations {
+  margin-bottom: var(--space-8);
+}
+
+.agro-shops__section-heading {
+  margin-bottom: var(--space-4);
+}
+
+.agro-shops__section-heading h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+}
+
+.agro-shops__section-heading p {
+  max-width: 82ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.agro-shops__supplier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+}
+
+.agro-shops__supplier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.agro-shops__supplier-card h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  line-height: 1.35;
+}
+
+.agro-shops__address,
+.agro-shops__verification {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+
+.agro-shops__verification {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-warning);
+}
+
+.agro-shops__supplier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.agro-shops__supplier-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-brand);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.agro-shops__supplier-actions a:hover {
+  color: var(--color-brand-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.agro-shops__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--space-4);
+}
+
+.agro-shops__card {
+  display: flex;
+  min-height: 175px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.agro-shops__region {
+  margin: 0 0 var(--space-2);
+  color: var(--color-brand);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.agro-shops__card h2 {
+  flex: 1;
+  margin: 0 0 var(--space-5);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.agro-shops__search-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-brand);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.agro-shops__search-link:hover,
+.agro-shops__related a:hover {
+  color: var(--color-brand-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.agro-shops__checklist {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.agro-shops__checklist h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.agro-shops__checklist p,
+.agro-shops__checklist ul {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.agro-shops__checklist ul {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.25rem;
+}
+
+.agro-shops__related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.agro-shops__related a {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .agro-shops__checklist {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
