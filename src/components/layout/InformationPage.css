@@ -1,0 +1,22 @@
+.information-page {
+  min-height: 60vh;
+  padding-block: clamp(var(--space-6), 8vw, var(--space-10));
+}
+
+.information-page__card {
+  max-width: 760px;
+}
+
+.information-page__details {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  line-height: 1.65;
+}
+
+.information-page__notice {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}

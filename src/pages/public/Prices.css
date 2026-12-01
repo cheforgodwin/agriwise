@@ -1,0 +1,320 @@
+.food-prices {
+  min-height: 60vh;
+  padding-block: clamp(var(--space-6), 8vw, var(--space-10));
+}
+
+.food-prices__freshness {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  background: var(--color-surface-muted);
+  box-shadow: none;
+}
+
+.food-prices__freshness h2,
+.food-prices__source h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.food-prices__freshness p,
+.food-prices__source p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.food-prices__freshness strong {
+  color: var(--color-text);
+}
+
+.food-prices__comparison-note {
+  margin: var(--space-5) 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.food-prices__highlights {
+  margin-bottom: var(--space-6);
+}
+
+.food-prices__highlights-heading {
+  margin-bottom: var(--space-4);
+}
+
+.food-prices__highlights-heading h2,
+.food-prices__interpretation h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.food-prices__highlights-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.food-prices__highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-4);
+}
+
+.food-prices__highlight-card h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+}
+
+.food-prices__market-count {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.food-prices__highlight-card dl {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.food-prices__highlight-card dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-2);
+  align-items: baseline;
+}
+
+.food-prices__highlight-card dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.food-prices__highlight-card dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.food-prices__highlight-card dl span {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.food-prices__trend-card {
+  margin-bottom: var(--space-5);
+}
+
+.food-prices__trend-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.food-prices__trend-heading p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.food-prices__chart {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: var(--space-4) auto 0;
+  overflow: visible;
+}
+
+.food-prices__chart-grid line {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.food-prices__chart-grid text,
+.food-prices__chart-month {
+  fill: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.food-prices__series polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.food-prices__series circle {
+  fill: var(--color-surface);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.food-prices__series--0,
+.food-prices__legend-item--0 {
+  color: #287a45;
+}
+
+.food-prices__series--1,
+.food-prices__legend-item--1 {
+  color: #2e6f9e;
+}
+
+.food-prices__series--2,
+.food-prices__legend-item--2 {
+  color: #9a5c20;
+}
+
+.food-prices__series--3,
+.food-prices__legend-item--3 {
+  color: #8d4a84;
+}
+
+.food-prices__series--4,
+.food-prices__legend-item--4 {
+  color: #a63e36;
+}
+
+.food-prices__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.food-prices__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.food-prices__legend-item span {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.food-prices__table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.food-prices__table-wrap {
+  overflow-x: auto;
+}
+
+.food-prices__table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.food-prices__table th,
+.food-prices__table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.food-prices__table th {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.food-prices__table td {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.food-prices__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.food-prices__table td:nth-child(5),
+.food-prices__table td:nth-child(6),
+.food-prices__table td:nth-child(7),
+.food-prices__table td:nth-child(8) {
+  white-space: nowrap;
+}
+
+.food-prices__value {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.food-prices__change--up {
+  color: var(--color-danger) !important;
+  font-weight: 700;
+}
+
+.food-prices__change--down {
+  color: var(--color-success) !important;
+  font-weight: 700;
+}
+
+.food-prices__interpretation {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border-left: 4px solid var(--color-brand);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+.food-prices__interpretation ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.food-prices__source {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.food-prices__source a {
+  flex: 0 0 auto;
+  color: var(--color-brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+  .food-prices__freshness,
+  .food-prices__source {
+    flex-direction: column;
+  }
+}

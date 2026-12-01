@@ -1,0 +1,19 @@
+.page-container {
+  width: min(var(--container-width), calc(100% - 2 * var(--space-4)));
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .page-container {
+    width: calc(100% - 2 * var(--space-3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
