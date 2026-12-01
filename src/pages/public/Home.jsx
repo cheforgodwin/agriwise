@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PublicLayout from '../../components/layout/PublicLayout.jsx'
 import './Home.css'
 
 const crops = [
@@ -78,23 +79,9 @@ export default function Home() {
   )
 
   return (
-    <div className="site-shell">
-      <header className="site-header">
-        <a className="brand" href="#home" aria-label="Agriwise home">
-          <img src="/logo.svg" alt="" />
-        </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#solutions">Solutions</a>
-          <a href="#markets">Markets</a>
-          <a href="#about">About</a>
-        </nav>
-        <div className="header-actions">
-          <a className="header-login" href="/login">Log in</a>
-          <a className="button button--outline header-cta" href="/register">Sign up <span aria-hidden="true">↗</span></a>
-        </div>
-      </header>
-
-      <main>
+    <PublicLayout>
+      <div className="site-shell">
+        <main>
         <section className="hero page-width" id="home">
           <div className="hero-copy">
             <p className="eyebrow"><span /> A smarter way to grow</p>
@@ -180,13 +167,8 @@ export default function Home() {
           <div><p className="eyebrow">Your next season starts now</p><h2>Let’s grow something good.</h2></div>
           <a className="button button--light" href="mailto:hello@agriwise.com">Get in touch <span aria-hidden="true">↗</span></a>
         </section>
-      </main>
-
-      <footer className="site-footer" id="about">
-        <a className="brand" href="#home" aria-label="Agriwise home"><img src="/logo.svg" alt="" /></a>
-        <p>Growing stronger, together.</p>
-        <span>© {new Date().getFullYear()} Agriwise</span>
-      </footer>
-    </div>
+        </main>
+      </div>
+    </PublicLayout>
   )
 }
